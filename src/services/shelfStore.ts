@@ -183,8 +183,11 @@ export async function createFirestoreBook(
 ): Promise<string> {
   if (!db) throw new Error('Firestore not initialized');
   const now = Date.now();
+  const firestoreData = Object.fromEntries(
+    Object.entries(data).filter(([, value]) => value !== undefined)
+  );
   const docRef = await addDoc(collection(db, 'books'), {
-    ...data,
+    ...firestoreData,
     ownerId,
     createdAt: now,
     updatedAt: now,
@@ -197,8 +200,11 @@ export async function updateFirestoreBook(
   data: Partial<BookFormData>
 ): Promise<void> {
   if (!db) throw new Error('Firestore not initialized');
+  const firestoreData = Object.fromEntries(
+    Object.entries(data).filter(([, value]) => value !== undefined)
+  );
   await updateDoc(doc(db, 'books', bookId), {
-    ...data,
+    ...firestoreData,
     updatedAt: Date.now(),
   });
 }
